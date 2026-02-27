@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  commerce:
+    container_name: commerce
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - dev-db:/app/prisma
+      - uploads-data:/app/public/uploads
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=file:./dev.db
+    restart: always
+
+volumes:
+  dev-db:
+  uploads-data:

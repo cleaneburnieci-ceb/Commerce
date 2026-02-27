@@ -112,7 +112,7 @@ const Stock = () => {
 
                         />
                         <button type="submit" className='btn btn-primary w-fit'>
-                            Confirmer l'approvisionnement
+                            Confirmer l&apos;approvisionnement
                         </button>
 
                     </form>

@@ -9,7 +9,7 @@ import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 
-const page = ({ params }: { params: Promise<{ productId: string }> }) => {
+const Page = ({ params }: { params: Promise<{ productId: string }> }) => {
 
 
     const { user } = useUser()
@@ -105,9 +105,10 @@ const page = ({ params }: { params: Promise<{ productId: string }> }) => {
             await updateProduct(formData, email)
             toast.success("Produit mis à jour avec succès !")
             router.push("/products")
-        } catch (error: any) {
+        } catch (error: unknown) {
+            const errorMessage = error instanceof Error ? error.message : "Une erreur est survenue"
             console.error(error)
-            toast.error(error.message)
+            toast.error(errorMessage)
         }
     }
 
@@ -237,4 +238,4 @@ const page = ({ params }: { params: Promise<{ productId: string }> }) => {
     )
 }
 
-export default page
+export default Page

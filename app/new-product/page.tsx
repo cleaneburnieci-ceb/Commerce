@@ -10,7 +10,7 @@ import ProductImage from '../components/ProductImage'
 import { toast } from 'react-toastify'
 import { useRouter } from 'next/navigation'
 
-const page = () => {
+const Page = () => {
 
   const { user } = useUser()
   const email = user?.primaryEmailAddress?.emailAddress as string
@@ -22,8 +22,8 @@ const page = () => {
   const [formData, setFormData] = useState<FormDataType>({
     name: "",
     description: "",
-    purchasePrice: "" as any,
-    sellingPrice: "" as any,
+    purchasePrice: 0,
+    sellingPrice: 0,
     categoryId: "",
     unit: "",
     imageUrl: ""
@@ -165,7 +165,7 @@ const page = () => {
                 onChange={handleChange}
                 name='unit'
               >
-                <option value="">Sélectionner l'unité</option>
+                <option value="">Sélectionner l&apos;unité</option>
                 <option value="g">Gramme</option>
                 <option value="kg">Kilogramme</option>
                 <option value="l">Litre</option>
@@ -214,4 +214,4 @@ const page = () => {
   )
 }
 
-export default page
+export default Page

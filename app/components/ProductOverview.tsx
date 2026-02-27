@@ -19,7 +19,7 @@ const ProductOverview = ({ email }: { email: string }) => {
         }
     }
 
-    function formatNumber(value: any): string {
+    function formatNumber(value: unknown): string {
         const num = Number(value || 0);
         if (isNaN(num)) return "0";
         return num.toLocaleString('fr-FR');

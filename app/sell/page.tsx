@@ -5,14 +5,14 @@ import { useUser } from '@clerk/nextjs'
 import React, { useEffect, useState } from 'react'
 import { deductStockWithTransaction, readProducts } from '../actions'
 import Wrapper from '../components/Wrapper'
-import { text } from 'stream/consumers'
+
 import ProductComponent from '../components/ProductComponent'
 import EmptyState from '../components/EmptyState'
 import ProductImage from '../components/ProductImage'
 import { Trash } from 'lucide-react'
 import { toast } from 'react-toastify'
 
-const page = () => {
+const Page = () => {
 
     const { user } = useUser()
     const email = user?.primaryEmailAddress?.emailAddress as string
@@ -248,4 +248,4 @@ const page = () => {
     )
 }
 
-export default page
+export default Page
