@@ -404,7 +404,7 @@ export async function deductStockWithTransaction(orderItems: OrderItem[], email:
         return { success: true }
     } catch (error) {
         console.error(error)
-        return { success: false, message: error }
+        return { success: false, message: error instanceof Error ? error.message : String(error) }
     }
 }
 
