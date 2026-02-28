@@ -1,5 +1,5 @@
 "use client"
-import { useUser } from "@clerk/nextjs";
+import { useSession } from "@/lib/auth-client";
 import Wrapper from "./components/Wrapper";
 import ProductOverview from "./components/ProductOverview";
 import CategoryChart from "./components/CategoryChart";
@@ -9,8 +9,8 @@ import StockSummaryTable from "./components/StockSummaryTable";
 
 export default function Home() {
 
-  const { user } = useUser()
-  const email = user?.primaryEmailAddress?.emailAddress as string
+  const { data: session } = useSession()
+  const email = session?.user?.email as string
 
 
   return (

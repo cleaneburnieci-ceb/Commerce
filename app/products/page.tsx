@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useState } from 'react'
 import Wrapper from '../components/Wrapper'
-import { useUser } from '@clerk/nextjs'
+import { useSession } from '@/lib/auth-client'
 import { Product } from '@/type'
 import { deleteProduct, readProducts } from '../actions'
 import EmptyState from '../components/EmptyState'
@@ -11,8 +11,8 @@ import { Trash } from 'lucide-react'
 import { toast } from 'react-toastify'
 
 const Page = () => {
-    const { user } = useUser()
-    const email = user?.primaryEmailAddress?.emailAddress as string
+    const { data: session } = useSession()
+    const email = session?.user?.email as string
     const [products, setProducts] = useState<Product[]>([])
 
     const fetchProducts = async () => {

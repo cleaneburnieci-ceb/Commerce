@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react'
 import Wrapper from '../components/Wrapper'
 import CategoryModal from '../components/CategoryModal'
-import { useUser } from '@clerk/nextjs'
+import { useSession } from '@/lib/auth-client'
 import { createCategory, deleteCategory, readCategories, updateCategory } from '../actions'
 import { toast } from 'react-toastify'
 import { Category } from '@prisma/client'
@@ -10,8 +10,8 @@ import EmptyState from '../components/EmptyState'
 import { Pencil, Trash } from 'lucide-react'
 
 const Page = () => {
-  const { user } = useUser()
-  const email = user?.primaryEmailAddress?.emailAddress as string
+  const { data: session } = useSession()
+  const email = session?.user?.email as string
 
   const [name, setName] = useState("")
   const [description, setDescription] = useState("")

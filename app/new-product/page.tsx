@@ -1,7 +1,7 @@
 "use client"
 import React, { useEffect, useState } from 'react'
 import Wrapper from '../components/Wrapper'
-import { useUser } from '@clerk/nextjs'
+import { useSession } from '@/lib/auth-client'
 import { Category } from '@prisma/client'
 import { FormDataType } from '@/type'
 import { createProduct, readCategories } from '../actions'
@@ -12,8 +12,8 @@ import { useRouter } from 'next/navigation'
 
 const Page = () => {
 
-  const { user } = useUser()
-  const email = user?.primaryEmailAddress?.emailAddress as string
+  const { data: session } = useSession()
+  const email = session?.user?.email as string
   const router = useRouter()
 
   const [file, setFile] = useState<File | null>(null)

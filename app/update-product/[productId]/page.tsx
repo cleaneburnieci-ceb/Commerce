@@ -3,7 +3,7 @@ import { readProductById, updateProduct } from '@/app/actions'
 import ProductImage from '@/app/components/ProductImage'
 import Wrapper from '@/app/components/Wrapper'
 import { FormDataType, Product } from '@/type'
-import { useUser } from '@clerk/nextjs'
+import { useSession } from '@/lib/auth-client'
 import { FileImage } from 'lucide-react'
 import { useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
@@ -12,8 +12,8 @@ import { toast } from 'react-toastify'
 const Page = ({ params }: { params: Promise<{ productId: string }> }) => {
 
 
-    const { user } = useUser()
-    const email = user?.primaryEmailAddress?.emailAddress as string
+    const { data: session } = useSession()
+    const email = session?.user?.email as string
     const [product, setProduct] = useState<Product | null>(null)
     const [file, setFile] = useState<File | null>(null)
     const [previewUrl, setPreviewUrl] = useState<string | null>(null)

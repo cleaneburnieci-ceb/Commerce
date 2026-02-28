@@ -1,7 +1,7 @@
 "use client"
 
 import { OrderItem, Product } from '@/type'
-import { useUser } from '@clerk/nextjs'
+import { useSession } from '@/lib/auth-client'
 import React, { useEffect, useState } from 'react'
 import { deductStockWithTransaction, readProducts } from '../actions'
 import Wrapper from '../components/Wrapper'
@@ -14,8 +14,8 @@ import { toast } from 'react-toastify'
 
 const Page = () => {
 
-    const { user } = useUser()
-    const email = user?.primaryEmailAddress?.emailAddress as string
+    const { data: session } = useSession()
+    const email = session?.user?.email as string
     const [products, setProducts] = useState<Product[]>([])
     const [order, setOrder] = useState<OrderItem[]>([])
     const [searchQuery, setSearchQuery] = useState<string>("")

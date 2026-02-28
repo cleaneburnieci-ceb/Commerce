@@ -1,6 +1,6 @@
 "use client"
 import { Product, Transaction } from '@/type'
-import { useUser } from '@clerk/nextjs'
+import { useSession } from '@/lib/auth-client'
 import React, { useEffect, useState } from 'react'
 import Wrapper from '../components/Wrapper'
 import { getTransactions, readProducts } from '../actions'
@@ -12,8 +12,8 @@ const ITEMS_PER_PAGE = 5
 
 const Page = () => {
 
-    const { user } = useUser()
-    const email = user?.primaryEmailAddress?.emailAddress as string
+    const { data: session } = useSession()
+    const email = session?.user?.email as string
     const [products, setProducts] = useState<Product[]>([])
     const [transactions, setTransactions] = useState<Transaction[]>([])
     const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
