@@ -48,7 +48,7 @@ export default function Page() {
                     </form>
                     <div className="text-center mt-4">
                         <span className="text-sm">Pas encore de compte ? </span>
-                        <a href="/sign-up" className="link link-primary text-sm">S'inscrire</a>
+                        <a href="/sign-up" className="link link-primary text-sm">S&apos;inscrire</a>
                     </div>
                 </div>
             </div>

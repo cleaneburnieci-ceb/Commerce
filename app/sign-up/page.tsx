@@ -51,7 +51,7 @@ export default function Page() {
                             <input type="password" placeholder="Mot de passe" className="input input-bordered w-full" value={password} onChange={(e) => setPassword(e.target.value)} required />
                         </div>
                         <div className="form-control mt-6">
-                            <button type="submit" className="btn btn-primary w-full">S'inscrire</button>
+                            <button type="submit" className="btn btn-primary w-full">S&apos;inscrire</button>
                         </div>
                     </form>
                     <div className="text-center mt-4">
